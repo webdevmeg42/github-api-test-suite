@@ -17,7 +17,8 @@ type Fixtures = {
 };
 
 export const test = base.extend<Fixtures>({
-  client: async (_: unknown, use) => {
+  // eslint-disable-next-line no-empty-pattern
+  client: async ({}, use) => {
     const token = process.env['GITHUB_TOKEN'];
     if (!token) throw new Error('GITHUB_TOKEN env var is required — copy .env.example to .env');
 

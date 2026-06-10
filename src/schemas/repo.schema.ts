@@ -1,16 +1,12 @@
 import { z } from 'zod';
-
-const RepoOwnerSchema = z.object({
-  login: z.string(),
-  id: z.number(),
-});
+import { ActorSchema } from './common.schema';
 
 export const RepoSchema = z.object({
   id: z.number(),
   name: z.string(),
   full_name: z.string(),
   private: z.boolean(),
-  owner: RepoOwnerSchema,
+  owner: ActorSchema,
   description: z.string().nullable(),
   html_url: z.string().url(),
   clone_url: z.string().url(),

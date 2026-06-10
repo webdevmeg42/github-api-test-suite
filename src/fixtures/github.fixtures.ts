@@ -2,7 +2,7 @@ import { test as base, request as playwrightRequest } from '@playwright/test';
 import { GitHubClient } from '../client/github-client';
 import { Issue } from '../schemas/issue.schema';
 
-const GITHUB_HEADERS = {
+export const GITHUB_HEADERS = {
   Accept: 'application/vnd.github+json',
   'X-GitHub-Api-Version': '2022-11-28',
 };
@@ -33,13 +33,12 @@ export const test = base.extend<Fixtures>({
   testRepo: async ({ client }, use) => {
     const repoName = `pw-test-${Date.now()}`;
 
-    const userResp = await client.getAuthenticatedUser();
-    const { login: owner } = (await userResp.json()) as { login: string };
-
     const createResp = await client.createRepo({ name: repoName, private: true, auto_init: true });
     if (createResp.status() !== 201) {
       throw new Error(`testRepo fixture: failed to create repo — ${await createResp.text()}`);
     }
+
+    const { owner: { login: owner } } = (await createResp.json()) as { owner: { login: string } };
 
     try {
       await use({ owner, repo: repoName });

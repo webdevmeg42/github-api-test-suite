@@ -1,5 +1,12 @@
 import { z } from 'zod';
 
+const searchResult = <T extends z.ZodTypeAny>(item: T) =>
+  z.object({
+    total_count: z.number(),
+    incomplete_results: z.boolean(),
+    items: z.array(item),
+  });
+
 const SearchRepoItemSchema = z.object({
   id: z.number(),
   name: z.string(),
@@ -9,12 +16,7 @@ const SearchRepoItemSchema = z.object({
   stargazers_count: z.number(),
 });
 
-export const SearchReposResultSchema = z.object({
-  total_count: z.number(),
-  incomplete_results: z.boolean(),
-  items: z.array(SearchRepoItemSchema),
-});
-
+export const SearchReposResultSchema = searchResult(SearchRepoItemSchema);
 export type SearchReposResult = z.infer<typeof SearchReposResultSchema>;
 
 const SearchIssueItemSchema = z.object({
@@ -25,10 +27,5 @@ const SearchIssueItemSchema = z.object({
   html_url: z.string().url(),
 });
 
-export const SearchIssuesResultSchema = z.object({
-  total_count: z.number(),
-  incomplete_results: z.boolean(),
-  items: z.array(SearchIssueItemSchema),
-});
-
+export const SearchIssuesResultSchema = searchResult(SearchIssueItemSchema);
 export type SearchIssuesResult = z.infer<typeof SearchIssuesResultSchema>;

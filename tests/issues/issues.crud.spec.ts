@@ -18,8 +18,6 @@ test.describe('Issues CRUD', () => {
     IssueSchema.parse(body);
     expect(body.title).toBe('Test issue created by Playwright');
     expect(body.state).toBe('open');
-
-    await client.updateIssue(owner, repo, body.number, { state: 'closed' });
   });
 
   test('GET /repos/:owner/:repo/issues returns 200 with array of issues', async ({

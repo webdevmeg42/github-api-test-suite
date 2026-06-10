@@ -34,6 +34,10 @@ type SearchParams = {
 export class GitHubClient {
   constructor(private readonly request: APIRequestContext) {}
 
+  private repoPath(owner: string, repo: string): string {
+    return `${BASE}/repos/${owner}/${repo}`;
+  }
+
   getAuthenticatedUser(): Promise<APIResponse> {
     return this.request.get(`${BASE}/user`);
   }
@@ -47,27 +51,27 @@ export class GitHubClient {
   }
 
   getRepo(owner: string, repo: string): Promise<APIResponse> {
-    return this.request.get(`${BASE}/repos/${owner}/${repo}`);
+    return this.request.get(this.repoPath(owner, repo));
   }
 
   updateRepo(owner: string, repo: string, data: UpdateRepoData): Promise<APIResponse> {
-    return this.request.patch(`${BASE}/repos/${owner}/${repo}`, { data });
+    return this.request.patch(this.repoPath(owner, repo), { data });
   }
 
   deleteRepo(owner: string, repo: string): Promise<APIResponse> {
-    return this.request.delete(`${BASE}/repos/${owner}/${repo}`);
+    return this.request.delete(this.repoPath(owner, repo));
   }
 
   createIssue(owner: string, repo: string, data: CreateIssueData): Promise<APIResponse> {
-    return this.request.post(`${BASE}/repos/${owner}/${repo}/issues`, { data });
+    return this.request.post(`${this.repoPath(owner, repo)}/issues`, { data });
   }
 
   listIssues(owner: string, repo: string): Promise<APIResponse> {
-    return this.request.get(`${BASE}/repos/${owner}/${repo}/issues`);
+    return this.request.get(`${this.repoPath(owner, repo)}/issues`);
   }
 
   getIssue(owner: string, repo: string, number: number): Promise<APIResponse> {
-    return this.request.get(`${BASE}/repos/${owner}/${repo}/issues/${number}`);
+    return this.request.get(`${this.repoPath(owner, repo)}/issues/${number}`);
   }
 
   updateIssue(
@@ -76,7 +80,7 @@ export class GitHubClient {
     number: number,
     data: UpdateIssueData,
   ): Promise<APIResponse> {
-    return this.request.patch(`${BASE}/repos/${owner}/${repo}/issues/${number}`, { data });
+    return this.request.patch(`${this.repoPath(owner, repo)}/issues/${number}`, { data });
   }
 
   createIssueComment(
@@ -85,7 +89,7 @@ export class GitHubClient {
     number: number,
     body: string,
   ): Promise<APIResponse> {
-    return this.request.post(`${BASE}/repos/${owner}/${repo}/issues/${number}/comments`, {
+    return this.request.post(`${this.repoPath(owner, repo)}/issues/${number}/comments`, {
       data: { body },
     });
   }

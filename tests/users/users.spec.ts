@@ -1,11 +1,6 @@
 import { request as playwrightRequest } from '@playwright/test';
-import { test, expect } from '../../src/fixtures/github.fixtures';
+import { test, expect, GITHUB_HEADERS } from '../../src/fixtures/github.fixtures';
 import { UserSchema } from '../../src/schemas/user.schema';
-
-const GITHUB_HEADERS = {
-  Accept: 'application/vnd.github+json',
-  'X-GitHub-Api-Version': '2022-11-28',
-};
 
 test.describe('Users API', () => {
   test('GET /user returns 200 and valid schema when authenticated', async ({ client }) => {

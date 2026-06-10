@@ -1,6 +1,6 @@
 # GitHub API Test Suite
 
-![CI](https://github.com/MWall/github-api-test-suite/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/webdevmeg42/github-api-test-suite/actions/workflows/ci.yml/badge.svg)
 
 A portfolio-grade API test suite built with **Playwright** and **TypeScript**, testing the real GitHub REST API. Covers 23 tests across four domains with full CRUD lifecycle coverage, Zod schema validation, fixture-based resource isolation, and GitHub Actions CI.
 
@@ -28,7 +28,7 @@ API testing is a core SDET skill, and I wanted a project that shows the full pic
 ## Setup
 
 ```bash
-git clone https://github.com/MWall/github-api-test-suite.git
+git clone https://github.com/webdevmeg42/github-api-test-suite.git
 cd github-api-test-suite
 npm install
 cp .env.example .env
